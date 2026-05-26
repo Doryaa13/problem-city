@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>בלשי הבעיות</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- מסך פתיחה -->
+  <section id="screen-intro" class="screen active">
+    <div class="intro-card">
+      <div class="badge">משחק חקירה יזמי</div>
+      <h1>בלשי הבעיות</h1>
+      <p class="subtitle">
+        במקום לחפש פושעים, אתם מחפשים <strong>בעיות</strong>.<br/>
+        עקבו אחרי הדמויות במפה, גלו רגעי קושי, ונסחו הזדמנות יזמית.
+      </p>
+      <ul class="how">
+        <li>🔍 קראו את הרמז בקלף</li>
+        <li>🗺️ חפשו את הדמות במפה — אפשר לזום ולגרור</li>
+        <li>👆 לחצו על הדמות כשמצאתם אותה</li>
+        <li>💡 בסוף — נסחו את הבעיה ואת הפתרון</li>
+      </ul>
+      <button id="btn-start" class="primary-btn">התחילו לחקור</button>
+    </div>
+  </section>
+
+  <!-- מסך משחק -->
+  <section id="screen-game" class="screen">
+    <header class="game-header">
+      <div class="logo">🔎 בלשי הבעיות</div>
+      <div class="mission-progress">
+        <span>שלב <strong id="step-num">1</strong> מתוך <strong id="step-total">4</strong></span>
+      </div>
+      <div class="header-actions">
+        <button id="btn-edit-mode" class="ghost-btn" title="הזיזו את ה-hotspots על המפה">✏️ מצב עריכה</button>
+        <button id="btn-restart" class="ghost-btn">משחק חדש</button>
+      </div>
+    </header>
+
+    <div class="game-layout">
+      <!-- אזור המפה -->
+      <div class="map-area" id="map-area">
+        <div class="map-controls">
+          <button id="btn-zoom-in" title="הגדל">＋</button>
+          <button id="btn-zoom-out" title="הקטן">−</button>
+          <button id="btn-zoom-reset" title="איפוס">⟳</button>
+        </div>
+        <div class="map-viewport" id="map-viewport">
+          <div class="map-canvas" id="map-canvas">
+            <img id="map-image" src="assets/map.png" alt="מפת העיר" draggable="false" />
+            <div id="hotspot-layer" class="hotspot-layer"></div>
+          </div>
+        </div>
+        <div class="map-hint">גררו את המפה • זום עם הגלגלת או הכפתורים</div>
+
+        <!-- פאנל מצב עריכה -->
+        <div id="editor-panel" class="editor-panel hidden">
+          <div class="editor-head">
+            <strong>🎯 מצב עריכה</strong>
+            <button id="btn-close-editor" class="ghost-btn">סגור</button>
+          </div>
+          <p class="editor-help">
+            גררו כל hotspot למיקום הנכון על המפה.<br/>
+            בסיום — לחצו "העתק קוד" והדביקו ב־<code>game.js</code>.
+          </p>
+          <div id="editor-list" class="editor-list"></div>
+          <div id="editor-status" class="editor-status">ממתין לעריכה…</div>
+          <div class="editor-actions">
+            <button id="btn-copy-code" class="ghost-btn">📋 העתק קוד</button>
+            <button id="btn-reset-positions" class="ghost-btn">⟲ ברירת מחדל</button>
+          </div>
+          <details class="editor-details">
+            <summary>הצג קוד</summary>
+            <textarea id="editor-output" class="editor-output" readonly></textarea>
+          </details>
+          <div id="editor-toast" class="editor-toast hidden">הועתק!</div>
+        </div>
+      </div>
+
+      <!-- אזור הקלף -->
+      <aside class="card-area" id="card-area">
+        <!-- מתמלא בדינאמיות -->
+      </aside>
+    </div>
+  </section>
+
+  <!-- מסך סיכום יזמי -->
+  <section id="screen-summary" class="screen">
+    <div class="summary-wrap">
+      <header class="summary-header">
+        <div class="badge gold">🎉 גילינו את הבעיה!</div>
+        <h2>נסחו את ההזדמנות היזמית</h2>
+        <p class="summary-lead">זה הזמן להפוך את מה שראיתם במפה לרעיון יזמי אמיתי.</p>
+      </header>
+
+      <div class="findings-card">
+        <h3>מה זיהיתם:</h3>
+        <p id="findings-text">—</p>
+      </div>
+
+      <form id="venture-form" class="venture-form">
+        <label>
+          <span>מי קהל היעד?</span>
+          <input type="text" name="audience" placeholder="לדוגמה: אנשים מבוגרים שגרים לבד בשכונה" />
+        </label>
+        <label>
+          <span>מה הבעיה?</span>
+          <textarea name="problem" rows="2" placeholder="במה הם מתקשים בפועל?"></textarea>
+        </label>
+        <label>
+          <span>מתי הבעיה מתרחשת?</span>
+          <input type="text" name="when" placeholder="לדוגמה: בכל פעם שצריך לעשות קניות שבועיות" />
+        </label>
+        <label>
+          <span>למה זה חשוב?</span>
+          <textarea name="why" rows="2" placeholder="איך זה משפיע על החיים שלהם?"></textarea>
+        </label>
+        <label>
+          <span>אילו פתרונות קיימים היום?</span>
+          <textarea name="existing" rows="2" placeholder="מה הם עושים היום כדי להתמודד?"></textarea>
+        </label>
+
+        <button type="submit" class="primary-btn">צרו את כרטיס הסיכום</button>
+      </form>
+
+      <!-- כרטיס סיכום סופי -->
+      <div id="final-card" class="final-card hidden">
+        <div class="final-badge">כרטיס הזדמנות יזמית</div>
+        <p class="final-sentence" id="final-sentence">—</p>
+        <div class="final-grid" id="final-grid"></div>
+        <div class="final-actions">
+          <button id="btn-edit-summary" class="ghost-btn">חזרו לערוך</button>
+          <button id="btn-new-mission" class="primary-btn">משחק חדש</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="game.js"></script>
+</body>
+</html>
